@@ -1,0 +1,14 @@
+-std=c++26
+-D_WIN32
+-DWIN32
+-DWIN32_LEAN_AND_MEAN
+-DNOMINMAX
+-isystem
+/opt/homebrew/opt/mingw-w64/toolchain-i686/i686-w64-mingw32/include
+-I.
+-IGWToolboxdll
+-ICore
+-Iplugins/Base
+-IRestClient
+-IDependencies/GWCA/include
+-IDependencies/ImGui
