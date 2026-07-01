@@ -123,10 +123,16 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
     add_compile_options($<$<NOT:$<CONFIG:Debug>>:/clang:-O3>)
     add_compile_options(/arch:AVX2)
 else()
-    # MSVC: whole-program optimization + link-time codegen in non-Debug
+    # MSVC: whole-program optimization + link-time codegen in non-Debug.
     add_compile_options(/MP)
-    add_compile_options($<$<NOT:$<CONFIG:Debug>>:/GL>)
-    add_link_options($<$<NOT:$<CONFIG:Debug>>:/LTCG>)
+    # /GL + /LTCG give marginal runtime gains but the LTCG link of GWToolboxdll.dll takes
+    # 30+ min and can wedge -- off by default so non-Debug dev/remote builds are usable.
+    # Re-enable for distribution with -DGWTB_LTCG=ON.
+    option(GWTB_LTCG "Whole-program optimization (/GL /LTCG) for non-Debug builds" OFF)
+    if(GWTB_LTCG)
+        add_compile_options($<$<NOT:$<CONFIG:Debug>>:/GL>)
+        add_link_options($<$<NOT:$<CONFIG:Debug>>:/LTCG>)
+    endif()
 endif()
 
 set(CMAKE_CXX_STANDARD 26)
