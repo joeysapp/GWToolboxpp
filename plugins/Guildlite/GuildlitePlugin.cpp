@@ -142,9 +142,9 @@ void GuildlitePlugin::Draw(IDirect3DDevice9*)
         ImGui::Text("Guildlite Model Extractor");
         ImGui::Separator();
         
-        GW::Agent* player = GW::Agents::GetPlayer();
+        GW::AgentLiving* player = GW::Agents::GetControlledCharacter();
         if (player) {
-            ImGui::Text("Player Model ID: %lu", player->player_number);
+            ImGui::Text("Player Model ID: %lu", player->agent_id);
             
             if (ImGui::Button("Snapshot Active Rendered Models")) {
                 obj_file.open("C:\\guildlite_snapshot.obj");
